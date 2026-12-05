@@ -48,7 +48,7 @@ window.AB_FOODS_PRODUCTS = [
     tags: ["Tea-Time", "Ready to Fry"],
     badge: "Value Pack",
     description: "Multi-layered, crisp and soft Bangladeshi style paratha. Pan-toast straight from the freezer in 3 minutes.",
-    image: "./assets/paratha.jpg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Paratha.JPG?width=900",
     isNew: false,
     variants: [
       { label: "650 gm (10 pcs)", price: 110, oldPrice: 135 },
@@ -62,7 +62,7 @@ window.AB_FOODS_PRODUCTS = [
     tags: ["Chicken", "Spicy", "Tea-Time"],
     badge: "Chef Pick",
     description: "Juicy herb-marinated chicken dumplings ready to steam or pan-sear, paired best with fiery garlic chili sauce.",
-    image: "./assets/chicken-momo.jpg",
+    image: "https://plus.unsplash.com/premium_photo-1673769108070-580fe90b8de7?fm=jpg&q=80&w=900&auto=format&fit=crop",
     isNew: true,
     variants: [
       { label: "500 gm", price: 340, oldPrice: 450 },
@@ -76,7 +76,7 @@ window.AB_FOODS_PRODUCTS = [
     tags: ["Chicken", "Crispy", "Spicy"],
     badge: "Hot Deal",
     description: "Bite-sized crispy pepper chicken pops — zero bone, maximum crunch for movie nights and platters.",
-    image: "./assets/chicken-popcorn.jpg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_karaage_003.jpg?width=900",
     isNew: false,
     variants: [
       { label: "300 gm", price: 230, oldPrice: 300 },
@@ -91,7 +91,7 @@ window.AB_FOODS_PRODUCTS = [
     tags: ["Chicken", "Crispy", "Ready to Fry"],
     badge: "",
     description: "Whole-muscle tender chicken strips marinated in subtle garlic & paprika, breaded for restaurant-style crispiness.",
-    image: "./assets/chicken-strips.jpg",
+    image: "https://plus.unsplash.com/premium_photo-1683139916670-38113db90cb9?fm=jpg&q=80&w=900&auto=format&fit=crop",
     isNew: false,
     variants: [
       { label: "300 gm", price: 220, oldPrice: 320 },
@@ -106,7 +106,7 @@ window.AB_FOODS_PRODUCTS = [
     tags: ["Chicken", "Spicy", "Tea-Time"],
     badge: "",
     description: "Traditional slow-spiced chicken & chana dal patties, shaped and frozen fresh for instant pan-frying.",
-    image: "./assets/shami-kabab.jpg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_shami_kebab.jpg?width=900",
     isNew: false,
     variants: [
       { label: "400 gm", price: 220, oldPrice: 320 },
@@ -134,7 +134,7 @@ window.AB_FOODS_PRODUCTS = [
     tags: ["Chicken", "Crispy", "Spicy", "Tea-Time"],
     badge: "New",
     description: "Paper-thin triangular pastry folded around fragrant keema chicken and roasted cumin.",
-    image: "https://framerusercontent.com/images/7323C7nTw3nmQfq6xoK13Oinse0.png?width=1254&height=1254",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Aloo_samosa.jpg?width=900",
     isNew: true,
     variants: [
       { label: "400 gm (12 pcs)", price: 240, oldPrice: 290 },

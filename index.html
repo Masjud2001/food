@@ -7,7 +7,7 @@
   <meta name="description" content="Discover AB Foods frozen snack favourites for Bangladesh's everyday snack moments — Chicken Singara, Spring Rolls, Nuggets, Momos, Paratha & more." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -63,10 +63,16 @@
 
         <form class="header-search" id="searchForm" role="search">
           <label for="searchInput" class="sr-only">Search Product</label>
-          <input type="search" id="searchInput" placeholder="Search Product (e.g. Singara, Momo, Nuggets, Paratha)" autocomplete="off" />
-          <button type="submit" aria-label="Search products">
+          <div class="search-input-wrap">
+            <input type="search" id="searchInput" placeholder="Search Product" autocomplete="off" />
+            <button type="button" class="search-clear-btn" id="searchClearBtn" hidden aria-label="Clear search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <button type="submit" class="search-submit-btn" aria-label="Search products">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </button>
+          <div class="search-dropdown" id="searchDropdown" role="listbox" hidden></div>
         </form>
 
         <div class="header-actions">
@@ -119,14 +125,9 @@
   <section class="shop-hero" id="top">
     <div class="container shop-hero-inner">
       <div class="shop-hero-copy">
-        <p class="hero-eyebrow">FREEZER TO FEAST</p>
+        <p class="hero-eyebrow">BROWSE</p>
         <h1 class="hero-title">Our Snack Shop</h1>
-        <p class="hero-subtitle">Little prep. Big happy bites. Tea-time adda, surprise guests, or midnight cravings — familiar frozen favourites ready for the pan.</p>
-        <div class="hero-meta-pills">
-          <span class="hero-pill">100% Halal Ingredients</span>
-          <span class="hero-pill">Flash-Frozen Freshness</span>
-          <span class="hero-pill">Made for Bangladesh</span>
-        </div>
+        <p class="hero-subtitle">100% Halal, flash-frozen Bangladeshi snack favourites curated for tea-time adda, family evenings, and effortless hosting.</p>
       </div>
       <div class="shop-hero-visual">
         <div class="hero-platter-frame">
@@ -314,7 +315,7 @@
           </ul>
         </div>
 
-        <div>
+        <div class="footer-col-right">
           <h3 class="footer-col-title">SHOP</h3>
           <ul class="footer-link-list">
             <li><a href="#snacks" data-cat-jump="all">All Products</a></li>
@@ -371,7 +372,10 @@
         <span>Total</span>
         <span id="cartTotal">৳ 0.00</span>
       </div>
-      <button type="button" class="checkout-btn" id="proceedCheckoutBtn">Proceed to Order</button>
+      <div class="drawer-actions-stack">
+        <button type="button" class="checkout-btn" id="proceedCheckoutBtn">Proceed to Checkout</button>
+        <button type="button" class="continue-shop-btn" id="continueShoppingBtn">Continue Shopping</button>
+      </div>
     </div>
   </aside>
 

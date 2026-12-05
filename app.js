@@ -31,6 +31,8 @@
     rotatingNotice: document.getElementById("rotatingNotice"),
     searchForm: document.getElementById("searchForm"),
     searchInput: document.getElementById("searchInput"),
+    searchClearBtn: document.getElementById("searchClearBtn"),
+    searchDropdown: document.getElementById("searchDropdown"),
     browseCatBtn: document.getElementById("browseCatBtn"),
     categoryDropdownMenu: document.getElementById("categoryDropdownMenu"),
     categoryRadios: document.getElementById("categoryRadios"),
@@ -61,6 +63,7 @@
     cartDelivery: document.getElementById("cartDelivery"),
     cartTotal: document.getElementById("cartTotal"),
     proceedCheckoutBtn: document.getElementById("proceedCheckoutBtn"),
+    continueShoppingBtn: document.getElementById("continueShoppingBtn"),
     footerCheckoutLink: document.getElementById("footerCheckoutLink"),
     quickViewModal: document.getElementById("quickViewModal"),
     qvImg: document.getElementById("qvImg"),
@@ -273,7 +276,6 @@
           <article class="product-card" data-product-id="${p.id}">
             <div class="product-media" data-quickview="${p.id}">
               <img src="${p.image}" alt="${p.name}" loading="lazy" />
-              ${p.badge ? `<span class="product-tag-corner">${p.badge}</span>` : ""}
               <div class="product-media-overlay">
                 <button type="button" class="overlay-add-btn" data-add-cart="${p.id}">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
@@ -383,7 +385,7 @@
             <img src="${p.image}" alt="${p.name}" />
             <div>
               <p class="cart-item-title">${p.name}</p>
-              <div class="cart-item-meta">${v.label} · ${formatBDT(v.price)}</div>
+              <div class="cart-item-meta">Variant: ${v.label} · ${formatBDT(v.price)}</div>
               <div class="qty-controls">
                 <button type="button" data-qty-idx="${idx}" data-delta="-1" aria-label="Decrease quantity">−</button>
                 <span>${item.qty}</span>
@@ -392,7 +394,7 @@
             </div>
             <div class="cart-item-right">
               <div class="cart-item-price">${formatBDT(lineTotal)}</div>
-              <button type="button" class="remove-item-btn" data-remove-idx="${idx}">Remove</button>
+              <button type="button" class="remove-item-btn" data-remove-idx="${idx}" aria-label="Remove item">×</button>
             </div>
           </div>
         `;
@@ -502,6 +504,9 @@
       els.categoryDropdownMenu.classList.remove("is-open");
       els.browseCatBtn.setAttribute("aria-expanded", "false");
     }
+    if (!e.target.closest(".header-search")) {
+      els.searchDropdown.hidden = true;
+    }
   });
 
   els.categoryDropdownMenu.addEventListener("click", (e) => {
@@ -514,11 +519,61 @@
     document.getElementById("snacks").scrollIntoView({ behavior: "smooth" });
   });
 
-  // Search
+  // Search + Grouped Autocomplete Dropdown
+  function renderSearchDropdown(queryText) {
+    const q = queryText.trim().toLowerCase();
+    els.searchClearBtn.hidden = q.length === 0;
+    if (!q) {
+      els.searchDropdown.hidden = true;
+      els.searchDropdown.innerHTML = "";
+      return;
+    }
+
+    const matches = products.filter((p) => {
+      const hay = `${p.name} ${p.category} ${p.description} ${p.tags.join(" ")}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (matches.length === 0) {
+      els.searchDropdown.innerHTML = `<div class="search-dropdown-status">No products found for "${queryText.trim()}"</div>`;
+      els.searchDropdown.hidden = false;
+      return;
+    }
+
+    const grouped = new Map();
+    matches.forEach((p) => {
+      if (!grouped.has(p.category)) grouped.set(p.category, []);
+      grouped.get(p.category).push(p);
+    });
+
+    let html = "";
+    grouped.forEach((items, cat) => {
+      html += `
+        <div class="search-cat-header">
+          <span>${cat}</span>
+          <button type="button" class="search-view-cat" data-search-cat="${cat}">View category</button>
+        </div>
+      `;
+      items.forEach((p) => {
+        const basePrice = p.variants[0]?.price || 0;
+        html += `
+          <button type="button" class="search-result-item" data-search-product="${p.id}">
+            <span>${p.name}</span>
+            <span class="search-result-price">${formatBDT(basePrice)}</span>
+          </button>
+        `;
+      });
+    });
+
+    els.searchDropdown.innerHTML = html;
+    els.searchDropdown.hidden = false;
+  }
+
   els.searchForm.addEventListener("submit", (e) => {
     e.preventDefault();
     state.search = els.searchInput.value;
     state.page = 1;
+    els.searchDropdown.hidden = true;
     renderProducts();
     document.getElementById("snacks").scrollIntoView({ behavior: "smooth" });
   });
@@ -527,6 +582,44 @@
     state.search = els.searchInput.value;
     state.page = 1;
     renderProducts();
+    renderSearchDropdown(els.searchInput.value);
+  });
+
+  els.searchInput.addEventListener("focus", () => {
+    if (els.searchInput.value.trim()) {
+      renderSearchDropdown(els.searchInput.value);
+    }
+  });
+
+  els.searchClearBtn.addEventListener("click", () => {
+    els.searchInput.value = "";
+    state.search = "";
+    state.page = 1;
+    els.searchClearBtn.hidden = true;
+    els.searchDropdown.hidden = true;
+    renderProducts();
+    els.searchInput.focus();
+  });
+
+  els.searchDropdown.addEventListener("click", (e) => {
+    const catBtn = e.target.closest("[data-search-cat]");
+    if (catBtn) {
+      state.category = catBtn.dataset.searchCat;
+      state.search = "";
+      els.searchInput.value = "";
+      els.searchClearBtn.hidden = true;
+      els.searchDropdown.hidden = true;
+      state.page = 1;
+      syncAndRender();
+      document.getElementById("snacks").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    const prodBtn = e.target.closest("[data-search-product]");
+    if (prodBtn) {
+      els.searchDropdown.hidden = true;
+      openQuickView(prodBtn.dataset.searchProduct);
+    }
   });
 
   // Sidebar filters
@@ -567,6 +660,8 @@
     els.minPriceInput.value = "0";
     els.maxPriceInput.value = "2000";
     els.searchInput.value = "";
+    els.searchClearBtn.hidden = true;
+    els.searchDropdown.hidden = true;
     els.sortSelect.value = "default";
     syncAndRender();
   }
@@ -579,6 +674,7 @@
     btn.addEventListener("click", () => {
       const target = document.getElementById(btn.dataset.collapse);
       target.classList.toggle("is-collapsed");
+      btn.classList.toggle("is-collapsed");
     });
   });
 
@@ -623,6 +719,7 @@
   // Cart Drawer actions
   els.openCartBtn.addEventListener("click", openCart);
   els.closeCartBtn.addEventListener("click", closeAllOverlays);
+  els.continueShoppingBtn.addEventListener("click", closeAllOverlays);
   els.backdrop.addEventListener("click", closeAllOverlays);
 
   els.cartDrawerBody.addEventListener("click", (e) => {
